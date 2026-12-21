@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG, agents or workflows: how to choose | Neural Work</title>
+  <meta name="description" content="A practical way to choose between retrieval, agents and structured workflows by matching the architecture to the job your product needs done.">
+  <link rel="canonical" href="https://neuralwork.net/insights/rag-agents-workflows.html">
+  <meta property="og:title" content="RAG, agents, and workflows: choosing the right approach">
+  <meta property="og:description" content="A practical way to match AI capabilities to the job your product needs done.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://neuralwork.net/insights/rag-agents-workflows.html">
+  <meta property="og:site_name" content="Neural Work">
+  <meta property="og:image" content="https://neuralwork.net/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0e0904">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/Geist-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/Geist-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  
+  
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/fibre.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="../assets/js/site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "RAG, agents, and workflows: choosing the right approach",
+    "description": "A practical way to match AI capabilities to the job your product needs done.",
+    "author": {"@type": "Organization", "name": "Neural Work"},
+    "publisher": {"@type": "Organization", "name": "Neural Work", "url": "https://neuralwork.net/"},
+    "mainEntityOfPage": "https://neuralwork.net/insights/rag-agents-workflows.html"
+  }
+  </script>
+  <!-- g:ld --><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://neuralwork.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Insights",
+          "item": "https://neuralwork.net/insights.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "RAG, agents, and workflows: choosing the right approach",
+          "item": "https://neuralwork.net/insights/rag-agents-workflows.html"
+        }
+      ]
+    }
+  ]
+}
+  </script><!-- /g:ld -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html" aria-label="Neural Work, home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <g stroke="currentColor" stroke-width="3" stroke-linecap="round">
+            <line x1="20" y1="5" x2="20" y2="15"/><line x1="20" y1="25" x2="20" y2="35"/>
+            <line x1="7" y1="12.5" x2="15.7" y2="17.5"/><line x1="24.3" y1="22.5" x2="33" y2="27.5"/>
+            <line x1="7" y1="27.5" x2="15.7" y2="22.5"/><line x1="24.3" y1="17.5" x2="33" y2="12.5"/>
+          </g>
+          <circle class="mark-dot" cx="20" cy="20" r="4.4"/>
+        </svg>
+        <span class="brand-name">Neural <em>Work</em></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../services.html">Services</a>
+        <a href="../products.html">Products</a>
+        <a href="../insights.html">Insights</a>
+        <a href="../about.html">About</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary header-cta" href="../contact.html">Start a project <span class="arrow" aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+          <span class="menu-toggle-label">Menu</span>
+          <span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden data-menu>
+    <div class="shell mobile-menu-inner">
+      <nav aria-label="Mobile">
+        <a href="../services.html"><span>01</span>Services</a>
+        <a href="../products.html"><span>02</span>Products</a>
+        <a href="../insights.html"><span>03</span>Insights</a>
+        <a href="../about.html"><span>04</span>About</a>
+        <a href="../contact.html"><span>05</span>Start a project</a>
+      </nav>
+      <div class="mobile-menu-foot">
+        <p class="mono">AI product studio · Worldwide</p>
+        <a class="link-arrow" href="https://www.linkedin.com/company/neuralworknet" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <article>
+      <header class="article-head">
+        <div class="shell">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="../insights.html">Insights</a><span aria-hidden="true">/</span><span>Architecture</span>
+          </nav>
+          <p class="eyebrow" data-reveal><span class="idx">Note 03</span> Architecture</p>
+          <h1 data-reveal>RAG, agents, and workflows: choosing the right approach</h1>
+          <p class="article-dek" data-reveal>A practical way to match AI capabilities to the job your product needs done.</p>
+          <div class="article-meta" data-reveal>
+            <span>Neural Work</span><span aria-hidden="true">✳</span><span>6 min read</span><span aria-hidden="true">✳</span><span>System design</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="shell article-body">
+        <div class="prose">
+          <p>The architecture should follow the job, not the fashion.</p>
+          <p>Retrieval, agents and workflows are not maturity levels. They are different shapes for different problems, and most useful systems combine them.</p>
+
+          <h2 id="job">Start with the job</h2>
+          <p>Answer three questions before choosing anything:</p>
+          <ul>
+            <li>What does the user bring: a question, a document, a decision, a task?</li>
+            <li>What must come back: an answer, a draft, an action, a verified result?</li>
+            <li>What happens if it is wrong: embarrassment, wasted time, money, or harm?</li>
+          </ul>
+          <p>The third question sets how much control, checking, and human review the system needs.</p>
+
+          <h2 id="workflow">Workflow first</h2>
+          <p>If you know the steps, encode them. A workflow is predictable, testable, cheap to run, and easy to explain. Extract, classify, retrieve, draft, check, present. Each step can be a model call, a rule, or a database query.</p>
+          <blockquote>A workflow with one model call often beats an agent with ten.</blockquote>
+          <p>Start there. You can add flexibility later, when you know exactly where it is needed.</p>
+
+          <h2 id="rag">RAG when the answer lives in documents</h2>
+          <p>Retrieval-augmented generation helps when the answer must come from a corpus that changes: policies, manuals, contracts, tickets, research. The hard parts are rarely the vector store. They are chunking, metadata, permissions, freshness, and citation.</p>
+          <ul>
+            <li>Retrieve with the user's permissions, not just their query.</li>
+            <li>Show the source, and make it openable.</li>
+            <li>Handle "not found" as a first-class answer.</li>
+            <li>Measure groundedness, not just fluency.</li>
+          </ul>
+          <p>RAG is not a memory strategy by itself, and it is not a substitute for a clear workflow.</p>
+
+          <h2 id="agents">Agents when the path is unknown</h2>
+          <p>Agents are useful when the route changes per input: the model has to choose tools, inspect results, and decide what to do next. That flexibility has costs: variance, harder evaluation, permission risk, and loops.</p>
+          <p>Constrain them deliberately:</p>
+          <ul>
+            <li>Allowlist the tools and the data they can touch.</li>
+            <li>Set step and spend limits.</li>
+            <li>Require approval before side effects like sending, deleting, or paying.</li>
+            <li>Log every step so a failure can be understood later.</li>
+          </ul>
+
+          <h2 id="hybrid">Hybrid is normal</h2>
+          <p>A common, durable shape is an agent that chooses the route and a workflow that executes it. The agent handles ambiguity; the workflow handles the careful part. Retrieval sits inside both.</p>
+
+          <h2 id="evals">Decide with evals, not vibes</h2>
+          <p>Build a set of 20 to 50 representative tasks. Score correctness, groundedness, latency, and cost for each approach. Compare the simplest option that passes against the fanciest option that might. Usually the simplest wins, and the eval tells you where it does not.</p>
+
+          <div class="callout">
+            <p class="eyebrow"><span class="idx">Rule of thumb</span> Pick the smallest shape</p>
+            <ul>
+              <li>Can you draw the steps? Use a workflow.</li>
+              <li>Is the answer in a corpus? Put RAG inside the workflow.</li>
+              <li>Does the route change per input? Use a bounded agent.</li>
+              <li>Not sure? Build the eval first.</li>
+            </ul>
+          </div>
+
+          <div class="article-end">
+            <a class="link-arrow" href="../insights.html">All notes <span aria-hidden="true">↗</span></a>
+            <a class="link-arrow" href="../contact.html">Talk through your system <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <aside class="article-aside" aria-label="Article contents">
+          <div class="aside-card">
+            <p class="eyebrow">In this note</p>
+            <a href="#job">Start with the job</a>
+            <a href="#workflow">Workflow first</a>
+            <a href="#rag">When to use RAG</a>
+            <a href="#agents">When to use agents</a>
+            <a href="#hybrid">Hybrid systems</a>
+            <a href="#evals">Decide with evals</a>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html" aria-label="Neural Work, home">
+            <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+              <g stroke="currentColor" stroke-width="3" stroke-linecap="round">
+                <line x1="20" y1="5" x2="20" y2="15"/><line x1="20" y1="25" x2="20" y2="35"/>
+                <line x1="7" y1="12.5" x2="15.7" y2="17.5"/><line x1="24.3" y1="22.5" x2="33" y2="27.5"/>
+                <line x1="7" y1="27.5" x2="15.7" y2="22.5"/><line x1="24.3" y1="17.5" x2="33" y2="12.5"/>
+              </g>
+              <circle class="mark-dot" cx="20" cy="20" r="4.4"/>
+            </svg>
+            <span class="brand-name">Neural <em>Work</em></span>
+          </a>
+          <p>AI product studio for the hard part: strategy, product design, and engineering.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <p class="eyebrow">Site</p>
+          <a href="../services.html">Services</a>
+          <a href="../products.html">Products</a>
+          <a href="../insights.html">Insights</a>
+          <a href="../about.html">About</a>
+        </nav>
+        <div class="footer-contact">
+          <p class="eyebrow">Elsewhere</p>
+          <a href="https://www.linkedin.com/company/neuralworknet" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="../contact.html">Project brief <span aria-hidden="true">↗</span></a>
+          <a href="../privacy.html">Privacy</a>
+        </div>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">Neural <em>Work</em></div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> Neural Work</p>
+        <p>Worldwide · Small senior team</p>
+        <p class="footer-colophon">Designed and built in the open.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

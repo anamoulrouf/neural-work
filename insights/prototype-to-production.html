@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From AI prototype to production product | Neural Work</title>
+  <meta name="description" content="The product, data and operational decisions that change after the demo: evaluations, failure states, latency, cost and rollout.">
+  <link rel="canonical" href="https://neuralwork.net/insights/prototype-to-production.html">
+  <meta property="og:title" content="From AI prototype to production product">
+  <meta property="og:description" content="The product, data and operational decisions that change after the demo.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://neuralwork.net/insights/prototype-to-production.html">
+  <meta property="og:site_name" content="Neural Work">
+  <meta property="og:image" content="https://neuralwork.net/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0e0904">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/Geist-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/Geist-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  
+  
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/fibre.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="../assets/js/site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "From AI prototype to production product",
+    "description": "The product, data and operational decisions that change after the demo.",
+    "author": {"@type": "Organization", "name": "Neural Work"},
+    "publisher": {"@type": "Organization", "name": "Neural Work", "url": "https://neuralwork.net/"},
+    "mainEntityOfPage": "https://neuralwork.net/insights/prototype-to-production.html"
+  }
+  </script>
+  <!-- g:ld --><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://neuralwork.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Insights",
+          "item": "https://neuralwork.net/insights.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "From AI prototype to production product",
+          "item": "https://neuralwork.net/insights/prototype-to-production.html"
+        }
+      ]
+    }
+  ]
+}
+  </script><!-- /g:ld -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html" aria-label="Neural Work, home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <g stroke="currentColor" stroke-width="3" stroke-linecap="round">
+            <line x1="20" y1="5" x2="20" y2="15"/><line x1="20" y1="25" x2="20" y2="35"/>
+            <line x1="7" y1="12.5" x2="15.7" y2="17.5"/><line x1="24.3" y1="22.5" x2="33" y2="27.5"/>
+            <line x1="7" y1="27.5" x2="15.7" y2="22.5"/><line x1="24.3" y1="17.5" x2="33" y2="12.5"/>
+          </g>
+          <circle class="mark-dot" cx="20" cy="20" r="4.4"/>
+        </svg>
+        <span class="brand-name">Neural <em>Work</em></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../services.html">Services</a>
+        <a href="../products.html">Products</a>
+        <a href="../insights.html">Insights</a>
+        <a href="../about.html">About</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary header-cta" href="../contact.html">Start a project <span class="arrow" aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+          <span class="menu-toggle-label">Menu</span>
+          <span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden data-menu>
+    <div class="shell mobile-menu-inner">
+      <nav aria-label="Mobile">
+        <a href="../services.html"><span>01</span>Services</a>
+        <a href="../products.html"><span>02</span>Products</a>
+        <a href="../insights.html"><span>03</span>Insights</a>
+        <a href="../about.html"><span>04</span>About</a>
+        <a href="../contact.html"><span>05</span>Start a project</a>
+      </nav>
+      <div class="mobile-menu-foot">
+        <p class="mono">AI product studio · Worldwide</p>
+        <a class="link-arrow" href="https://www.linkedin.com/company/neuralworknet" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <article>
+      <header class="article-head">
+        <div class="shell">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="../insights.html">Insights</a><span aria-hidden="true">/</span><span>Delivery</span>
+          </nav>
+          <p class="eyebrow" data-reveal><span class="idx">Note 02</span> Delivery</p>
+          <h1 data-reveal>From AI prototype to production product</h1>
+          <p class="article-dek" data-reveal>The product, data, and operational decisions that change after the demo.</p>
+          <div class="article-meta" data-reveal>
+            <span>Neural Work</span><span aria-hidden="true">✳</span><span>5 min read</span><span aria-hidden="true">✳</span><span>Production</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="shell article-body">
+        <div class="prose">
+          <p>A demo proves the model can do something. Production asks whether people can rely on it, afford it, and recover when it fails.</p>
+          <p>The gap is rarely the model. It is everything around it.</p>
+
+          <h2 id="changes">What changes after the demo</h2>
+          <p>A prototype optimizes for possibility. A production product optimizes for repeatability, trust, cost, and failure.</p>
+          <ul>
+            <li><strong>Real inputs.</strong> Messy documents, missing fields, mixed languages, and users who do not follow the happy path.</li>
+            <li><strong>Evaluation.</strong> A way to know whether a change made things better or worse.</li>
+            <li><strong>Failure states.</strong> What the interface says when the model is unsure, slow, or wrong.</li>
+            <li><strong>Latency and cost.</strong> A per-task budget, not a monthly surprise.</li>
+            <li><strong>Permissions and logs.</strong> Who can see what, and what happened when they did.</li>
+            <li><strong>Operations.</strong> Retries, monitoring, and a person who owns the system.</li>
+          </ul>
+
+          <h2 id="evals">Treat data and evaluation as product surface</h2>
+          <p>Keep the examples that broke it: the awkward PDF, the ambiguous question, the customer who corrected the output. Turn them into a small evaluation set. Twenty to fifty representative tasks will teach you more than a leaderboard.</p>
+          <blockquote>If you cannot measure whether the product got worse, you cannot ship changes with confidence.</blockquote>
+          <p>Log inputs and outputs with privacy in mind. A product that cannot see its own mistakes will repeat them.</p>
+
+          <h2 id="failure">Design the failure states first</h2>
+          <p>The happy path is the easy part. Design for low confidence, empty results, partial answers, slow tools, and lost connections. Show sources. Let users correct the system. Preserve their work when something breaks.</p>
+          <p>A useful rule: the user should always know what the system did, what it is unsure about, and what to do next.</p>
+
+          <h2 id="cost">Make cost and latency visible decisions</h2>
+          <p>Model choice, routing, caching, streaming, background jobs, and usage limits are product decisions, not just engineering details. A workflow that saves ten minutes but takes ninety seconds to respond may still win. One that takes ninety seconds and saves one minute will not.</p>
+          <p>Write the budget down: seconds per task, cents per task, and what happens when either is exceeded.</p>
+
+          <h2 id="slices">Ship in slices</h2>
+          <p>Start with one workflow for one group of users. Instrument it. Review it weekly. Widen only when the evidence says the product is ready for more input, more people, or more autonomy.</p>
+
+          <h2 id="checklist">A production checklist</h2>
+          <ul>
+            <li>An evaluation set and a baseline score.</li>
+            <li>Logged inputs and outputs, with a privacy policy.</li>
+            <li>Fallbacks and retries for every external call.</li>
+            <li>A cost per task and a latency budget.</li>
+            <li>Permissions, audit trail, and data retention.</li>
+            <li>Human review where the stakes require it.</li>
+            <li>A runbook, documentation, and an owner.</li>
+            <li>A feedback loop from users back into the eval set.</li>
+          </ul>
+
+          <div class="callout">
+            <p class="eyebrow"><span class="idx">Takeaways</span> Keep this</p>
+            <ul>
+              <li>The demo is the beginning of the product, not the end of the project.</li>
+              <li>Evals are how a team keeps its promises as the system changes.</li>
+              <li>Failure states are part of the experience, not an edge case.</li>
+              <li>Latency and cost belong in the product brief.</li>
+            </ul>
+          </div>
+
+          <div class="article-end">
+            <a class="link-arrow" href="../insights.html">All notes <span aria-hidden="true">↗</span></a>
+            <a class="link-arrow" href="../contact.html">Planning a build? <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <aside class="article-aside" aria-label="Article contents">
+          <div class="aside-card">
+            <p class="eyebrow">In this note</p>
+            <a href="#changes">What changes</a>
+            <a href="#evals">Data &amp; evaluation</a>
+            <a href="#failure">Failure states</a>
+            <a href="#cost">Cost &amp; latency</a>
+            <a href="#slices">Ship in slices</a>
+            <a href="#checklist">Checklist</a>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html" aria-label="Neural Work, home">
+            <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+              <g stroke="currentColor" stroke-width="3" stroke-linecap="round">
+                <line x1="20" y1="5" x2="20" y2="15"/><line x1="20" y1="25" x2="20" y2="35"/>
+                <line x1="7" y1="12.5" x2="15.7" y2="17.5"/><line x1="24.3" y1="22.5" x2="33" y2="27.5"/>
+                <line x1="7" y1="27.5" x2="15.7" y2="22.5"/><line x1="24.3" y1="17.5" x2="33" y2="12.5"/>
+              </g>
+              <circle class="mark-dot" cx="20" cy="20" r="4.4"/>
+            </svg>
+            <span class="brand-name">Neural <em>Work</em></span>
+          </a>
+          <p>AI product studio for the hard part: strategy, product design, and engineering.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <p class="eyebrow">Site</p>
+          <a href="../services.html">Services</a>
+          <a href="../products.html">Products</a>
+          <a href="../insights.html">Insights</a>
+          <a href="../about.html">About</a>
+        </nav>
+        <div class="footer-contact">
+          <p class="eyebrow">Elsewhere</p>
+          <a href="https://www.linkedin.com/company/neuralworknet" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="../contact.html">Project brief <span aria-hidden="true">↗</span></a>
+          <a href="../privacy.html">Privacy</a>
+        </div>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">Neural <em>Work</em></div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> Neural Work</p>
+        <p>Worldwide · Small senior team</p>
+        <p class="footer-colophon">Designed and built in the open.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

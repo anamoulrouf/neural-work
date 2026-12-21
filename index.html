@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neural Work — AI product studio: strategy, design, build</title>
+  <meta name="description" content="Neural Work is a small, senior AI product studio. We take founders from first question to a shipped product: strategy, product design and engineering.">
+  <link rel="canonical" href="https://neuralwork.net/">
+  <meta property="og:title" content="Neural Work — AI product studio">
+  <meta property="og:description" content="Strategy, product design and engineering for AI products people can trust and use.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://neuralwork.net/">
+  <meta property="og:site_name" content="Neural Work">
+  <meta property="og:image" content="https://neuralwork.net/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0e0904">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Geist-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Geist-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  
+  
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/fibre.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/shaders.js" defer></script>
+  <script src="assets/js/fibres.js" defer></script>
+  <!-- g:ld --><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://neuralwork.net/#organization",
+      "name": "Neural Work",
+      "url": "https://neuralwork.net/",
+      "logo": "https://neuralwork.net/assets/img/favicon.svg",
+      "description": "A small, senior AI product studio working on strategy, product design and engineering for AI products.",
+      "areaServed": "Worldwide",
+      "sameAs": [
+        "https://www.linkedin.com/company/neuralworknet"
+      ],
+      "knowsAbout": [
+        "AI product strategy",
+        "AI product design",
+        "AI engineering",
+        "Prototyping",
+        "Retrieval-augmented generation",
+        "AI agents"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://neuralwork.net/#website",
+      "url": "https://neuralwork.net/",
+      "name": "Neural Work",
+      "publisher": {
+        "@id": "https://neuralwork.net/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do you work with founders who only have an idea?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. That is often the best time to start. A strategy engagement is built for the stage before a build, and a prototype sprint can test the riskiest part before you commit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you work with an existing product team?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We plug into your team for a specific problem: an AI workflow, a redesign, an evaluation gap, or a build you need to ship. We define who owns what up front so the handoff is clean."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What kinds of AI systems do you build?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Retrieval and RAG, agents and structured workflows, assistants, document understanding, classification and extraction, and the product surfaces around them. We choose the simplest approach that fits the job."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does an engagement take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A prototype sprint runs two weeks. Strategy work and product builds are scoped after the first conversation, usually in small, outcome-led phases."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do we start?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Send a short brief. Tell us who the product is for, what users do today, what you have tried, and what decision you need to make next. We reply when there is a fit."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script><!-- /g:ld -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="shell header-inner">
+      <a class="brand" href="index.html" aria-label="Neural Work, home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <g stroke="currentColor" stroke-width="3" stroke-linecap="round">
+            <line x1="20" y1="5" x2="20" y2="15"/><line x1="20" y1="25" x2="20" y2="35"/>
+            <line x1="7" y1="12.5" x2="15.7" y2="17.5"/><line x1="24.3" y1="22.5" x2="33" y2="27.5"/>
+            <line x1="7" y1="27.5" x2="15.7" y2="22.5"/><line x1="24.3" y1="17.5" x2="33" y2="12.5"/>
+          </g>
+          <circle class="mark-dot" cx="20" cy="20" r="4.4"/>
+        </svg>
+        <span class="brand-name">Neural <em>Work</em></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="services.html">Services</a>
+        <a href="products.html">Products</a>
+        <a href="insights.html">Insights</a>
+        <a href="about.html">About</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary header-cta" href="contact.html">Start a project <span class="arrow" aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+          <span class="menu-toggle-label">Menu</span>
+          <span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden data-menu>
+    <div class="shell mobile-menu-inner">
+      <nav aria-label="Mobile">
+        <a href="services.html"><span>01</span>Services</a>
+        <a href="products.html"><span>02</span>Products</a>
+        <a href="insights.html"><span>03</span>Insights</a>
+        <a href="about.html"><span>04</span>About</a>
+        <a href="contact.html"><span>05</span>Start a project</a>
+      </nav>
+      <div class="mobile-menu-foot">
+        <p class="mono">AI product studio · Worldwide</p>
+        <a class="link-arrow" href="https://www.linkedin.com/company/neuralworknet" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="hero">
+      <canvas id="hero-fibre" class="hero-fibre" aria-hidden="true"></canvas>
+      <div class="shell">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow hero-eyebrow" data-reveal>
+              <span>AI product studio</span><span class="tick" aria-hidden="true">✳</span><span>Strategy · Design · Engineering</span>
+            </p>
+            <h1 data-reveal>AI products,<br>built to be <em>used</em>.</h1>
+            <p class="hero-dek" data-reveal>Neural Work partners with founders on the strategy, product design and engineering it takes to ship AI people can trust.</p>
+            <div class="hero-actions" data-reveal>
+              <a class="btn btn-primary" href="contact.html">Start a project <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="btn btn-ghost" href="products.html">See our products</a>
+            </div>
+          </div>
+          <aside class="hero-slip" aria-hidden="true" data-reveal>
+            <div class="slip-top">
+              <span class="mono">NW / 2026</span>
+              <svg class="slip-mark" viewBox="0 0 40 40" focusable="false">
+                <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="20" y1="4" x2="20" y2="15"/><line x1="20" y1="25" x2="20" y2="36"/>
+                  <line x1="6.1" y1="12" x2="15.6" y2="17.5"/><line x1="24.4" y1="22.5" x2="33.9" y2="28"/>
+                  <line x1="6.1" y1="28" x2="15.6" y2="22.5"/><line x1="24.4" y1="17.5" x2="33.9" y2="12"/>
+                </g>
+                <circle class="mark-dot" cx="20" cy="20" r="4.5"/>
+              </svg>
+            </div>
+            <dl class="slip-rows">
+              <div><dt>Discipline</dt><dd>AI product studio</dd></div>
+              <div><dt>Model</dt><dd>Strategy → design → build</dd></div>
+              <div><dt>Team</dt><dd>Small &amp; senior</dd></div>
+              <div><dt>Where</dt><dd>Worldwide</dd></div>
+            </dl>
+            <div class="slip-foot"><span class="pulse-dot" aria-hidden="true"></span><span class="mono">Signal on</span></div>
+          </aside>
+        </div>
+        <div class="hero-meta" data-reveal>
+          <span>Small senior team</span>
+          <span class="tick" aria-hidden="true">✳</span>
+          <span>Worldwide</span>
+          <span class="tick" aria-hidden="true">✳</span>
+          <span>From first prototype to production</span>
+          <!-- g:motion --><button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false" hidden>Pause motion</button><!-- /g:motion -->
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Strategy</span><i>✳</i><span>Product design</span><i>✳</i><span>AI engineering</span><i>✳</i><span>Prototyping</span><i>✳</i><span>RAG</span><i>✳</i><span>Agents</span><i>✳</i><span>Evals</span><i>✳</i><span>Handoff</span><i>✳</i>
+        </div>
+        <div class="marquee-group">
+          <span>Strategy</span><i>✳</i><span>Product design</span><i>✳</i><span>AI engineering</span><i>✳</i><span>Prototyping</span><i>✳</i><span>RAG</span><i>✳</i><span>Agents</span><i>✳</i><span>Evals</span><i>✳</i><span>Handoff</span><i>✳</i>
+        </div>
+      </div>
+    </div>
+
+    <section class="section statement">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal><span class="idx">00</span> What we do</p>
+          <h2 data-reveal>One partner from first question to <em>first users</em>.</h2>
+          <p class="section-dek" data-reveal>AI projects rarely fail on the model alone. They fail on unclear users, fuzzy scope, or a demo that never becomes a product. We work where those decisions get made.</p>
+        </div>
+        <!-- g:signal --><figure class="signal-path" role="img" aria-label="Diagram: a first question passes through strategy, prototype and build, and arrives at first users." data-reveal>
+          <svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="sp-gate" x1="270" y1="6" x2="270" y2="194"/><line class="sp-gate" x1="500" y1="6" x2="500" y2="194"/><line class="sp-gate" x1="730" y1="6" x2="730" y2="194"/><path class="sp-fibre" d="M40 100C150 100 170 20 270 20L730 20C830 20 850 100 960 100"/><path class="sp-fibre" d="M40 100C150 100 170 40 270 40L730 40C830 40 850 100 960 100"/><path class="sp-fibre" d="M40 100C150 100 170 60 270 60L730 60C830 60 850 100 960 100"/><path class="sp-fibre" d="M40 100C150 100 170 80 270 80L730 80C830 80 850 100 960 100"/><path class="sp-fibre is-core" d="M40 100C150 100 170 100 270 100L730 100C830 100 850 100 960 100"/><path class="sp-fibre" d="M40 100C150 100 170 120 270 120L730 120C830 120 850 100 960 100"/><path class="sp-fibre" d="M40 100C150 100 170 140 270 140L730 140C830 140 850 100 960 100"/><path class="sp-fibre" d="M40 100C150 100 170 160 270 160L730 160C830 160 850 100 960 100"/><path class="sp-fibre" d="M40 100C150 100 170 180 270 180L730 180C830 180 850 100 960 100"/></svg>
+          <i class="sp-pulse" aria-hidden="true"></i>
+          <span class="sp-stop is-end"><span>First question</span></span>
+          <span class="sp-stop"><span>Strategy</span></span>
+          <span class="sp-stop"><span>Prototype</span></span>
+          <span class="sp-stop"><span>Build</span></span>
+          <span class="sp-stop is-end"><span>First users</span></span>
+        </figure><!-- /g:signal -->
+        <div class="statement-foot" data-reveal>
+          <p>Choose the starting point that matches where you are. We bring product judgment and hands-on AI engineering to every engagement.</p>
+          <a class="link-arrow" href="services.html">How we help <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services-section" id="services">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal><span class="idx">01</span> Services</p>
+          <h2 data-reveal>Pick the scope that matches <em>your stage</em>.</h2>
+          <p class="section-dek" data-reveal>Small, outcome-led engagements. Each one ends with something you can actually use.</p>
+        </div>
+
+        <div class="service-list">
+          <article class="service" data-reveal>
+            <div class="service-mark"><!-- g:glyph1 --><svg class="glyph" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="g-dim" d="M11 32C27 32 29 12 52 12"/><path class="g-dim" d="M11 32C27 32 29 52 52 52"/><path d="M11 32H50"/><circle class="g-dim" cx="55" cy="12" r="3"/><circle class="g-dim" cx="55" cy="52" r="3"/><circle class="g-node" cx="54" cy="32" r="4.5"/><circle cx="8" cy="32" r="3"/></svg><!-- /g:glyph1 --><span class="service-num mono">01</span></div>
+            <div class="service-title">
+              <h3><a href="services.html#strategy">AI product strategy</a></h3>
+            </div>
+            <p class="service-desc">Turn a promising idea into a clear product hypothesis, technical plan, and focused first release.</p>
+            <ul class="service-facts mono">
+              <li>Product hypothesis</li>
+              <li>Technical plan</li>
+              <li>First-release scope</li>
+            </ul>
+            <a class="service-link" href="services.html#strategy" aria-label="More on AI product strategy"><span aria-hidden="true">↗</span></a>
+          </article>
+
+          <article class="service" data-reveal>
+            <div class="service-mark"><!-- g:glyph2 --><svg class="glyph" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M52 32a20 20 0 1 1-6.6-14.8"/><path d="M46.5 8.5V18H37"/><path class="g-dim" d="M32 20v5M32 39v5M20 32h5M39 32h5"/><circle class="g-node" cx="32" cy="32" r="4.5"/></svg><!-- /g:glyph2 --><span class="service-num mono">02</span></div>
+            <div class="service-title">
+              <h3><a href="services.html#prototype">Prototype sprint</a></h3>
+            </div>
+            <p class="service-desc">Test the riskiest workflow with a working prototype, user feedback, and a confident next step.</p>
+            <ul class="service-facts mono">
+              <li>2 weeks</li>
+              <li>Working slice</li>
+              <li>Go / no-go</li>
+            </ul>
+            <a class="service-link" href="services.html#prototype" aria-label="More on the prototype sprint"><span aria-hidden="true">↗</span></a>
+          </article>
+
+          <article class="service" data-reveal>
+            <div class="service-mark"><!-- g:glyph3 --><svg class="glyph" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 12 54 23 32 34 10 23Z"/><path class="g-dim" d="M10 32 32 43 54 32"/><path class="g-dim" d="M10 41 32 52 54 41"/><circle class="g-node" cx="32" cy="23" r="4"/></svg><!-- /g:glyph3 --><span class="service-num mono">03</span></div>
+            <div class="service-title">
+              <h3><a href="services.html#build">Product build</a></h3>
+            </div>
+            <p class="service-desc">Design and ship the production AI system: interfaces, retrieval, agents, integrations, and observability.</p>
+            <ul class="service-facts mono">
+              <li>UX + engineering</li>
+              <li>Production system</li>
+              <li>Durable handoff</li>
+            </ul>
+            <a class="service-link" href="services.html#build" aria-label="More on product builds"><span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section products-section" id="products">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal><span class="idx">02</span> Products</p>
+          <h2 data-reveal>Our own products are our <em>proof of work</em>.</h2>
+          <p class="section-dek" data-reveal>Tools we have designed, built and released across web, mobile and browser extensions. They keep us honest about what shipping really takes.</p>
+        </div>
+
+        <div class="product-grid">
+          <article class="product" data-reveal>
+            <div class="product-window tint-bone" aria-hidden="true">
+              <div class="pwin-chrome"><span class="pwin-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pwin-title">Writed</span><span class="pwin-url">journal.md</span></div>
+              <div class="pwin-body">
+                <div class="mini mini-writed" aria-hidden="true">
+                  <div class="mw-side">
+                    <span class="mini-label">Journal</span>
+                    <span class="mini-row is-active"><i></i>Monday</span>
+                    <span class="mini-row"><i></i>Coast notes</span>
+                    <span class="mini-row"><i></i>Ship list</span>
+                    <span class="mini-row"><i></i>Ideas</span>
+                  </div>
+                  <div class="mw-main">
+                    <span class="mini-label">20 Dec · local</span>
+                    <p class="mw-title">Monday, quietly</p>
+                    <span class="mini-line w-90"></span><span class="mini-line w-75"></span><span class="mini-line w-84"></span><span class="mini-line w-40"></span>
+                    <div class="mw-status"><span class="status-dot"></span>Saved on this device</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="product-meta">
+              <h3><a class="product-link" href="https://neuralwork.net/writed/">Writed<span aria-hidden="true">↗</span></a></h3>
+              <p>A local-first Markdown journal with no account required.</p>
+              <span class="tag mono">Writing · Privacy</span>
+            </div>
+          </article>
+
+          <article class="product" data-reveal>
+            <div class="product-window tint-mist" aria-hidden="true">
+              <div class="pwin-chrome"><span class="pwin-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pwin-title">ReadHere</span><span class="pwin-url">reader</span></div>
+              <div class="pwin-body">
+                <div class="mini mini-reader" aria-hidden="true">
+                  <div class="mr-head"><span class="mini-label">ReadHere</span><span class="mini-chip">EPUB</span></div>
+                  <div class="mr-page">
+                    <span class="mr-chapter">Chapter two</span>
+                    <p class="mr-title">The coast road</p>
+                    <span class="mini-line w-100"></span><span class="mini-line w-92"></span><span class="mini-line w-97"></span><span class="mini-line w-80"></span><span class="mini-line w-60"></span>
+                  </div>
+                  <div class="mr-foot"><span>12 / 88</span><span class="mr-bar"><i></i></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="product-meta">
+              <h3><a class="product-link" href="https://neuralwork.net/readhere/">ReadHere<span aria-hidden="true">↗</span></a></h3>
+              <p>A private browser reader for PDFs and EPUBs.</p>
+              <span class="tag mono">Reading · Privacy</span>
+            </div>
+          </article>
+
+          <article class="product" data-reveal>
+            <div class="product-window tint-sage" aria-hidden="true">
+              <div class="pwin-chrome"><span class="pwin-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pwin-title">ApplyHere</span><span class="pwin-url">pipeline</span></div>
+              <div class="pwin-body">
+                <div class="mini mini-ats" aria-hidden="true">
+                  <div class="ma-col">
+                    <span class="mini-label">Applied · 6</span>
+                    <div class="ma-card"><b>R. Okafor</b><span>Product designer</span></div>
+                    <div class="ma-card"><b>J. Lin</b><span>Founding engineer</span></div>
+                  </div>
+                  <div class="ma-col">
+                    <span class="mini-label">Interview · 3</span>
+                    <div class="ma-card is-focus"><b>A. Silva</b><span>AI engineer</span></div>
+                    <div class="ma-card"><b>M. Haddad</b><span>Design lead</span></div>
+                  </div>
+                  <div class="ma-col">
+                    <span class="mini-label">Offer · 1</span>
+                    <div class="ma-card"><b>K. Mensah</b><span>Product lead</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="product-meta">
+              <h3><a class="product-link" href="https://neuralwork.net/applyhere/">ApplyHere<span aria-hidden="true">↗</span></a></h3>
+              <p>Minimal applicant tracking for small teams.</p>
+              <span class="tag mono">Work</span>
+            </div>
+          </article>
+
+          <article class="product" data-reveal>
+            <div class="product-window tint-sand" aria-hidden="true">
+              <div class="pwin-chrome"><span class="pwin-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pwin-title">TapBase</span><span class="pwin-url">inventory</span></div>
+              <div class="pwin-body">
+                <div class="mini mini-tapbase" aria-hidden="true">
+                  <div class="mt-phone">
+                    <div class="mt-head"><span class="mini-label">Inventory</span><span class="mini-chip">Offline</span></div>
+                    <div class="mt-row mt-row-head"><span>Item</span><span>Status</span></div>
+                    <div class="mt-row"><span>Filament · PLA</span><span class="mini-chip chip-ok">In</span></div>
+                    <div class="mt-row"><span>Box · small</span><span class="mini-chip">Low</span></div>
+                    <div class="mt-row"><span>Labels</span><span class="mini-chip chip-ok">In</span></div>
+                    <div class="mt-row"><span>Sample kit</span><span class="mini-chip">Out</span></div>
+                    <div class="mt-add">+ New record</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="product-meta">
+              <h3><a class="product-link" href="https://neuralwork.net/tapbase/">TapBase<span aria-hidden="true">↗</span></a></h3>
+              <p>Offline-first no-code databases for mobile.</p>
+              <span class="tag mono">Data · Mobile</span>
+            </div>
+          </article>
+
+          <article class="product" data-reveal>
+            <div class="product-window tint-lilac" aria-hidden="true">
+              <div class="pwin-chrome"><span class="pwin-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pwin-title">QuickGCal</span><span class="pwin-url">calendar</span></div>
+              <div class="pwin-body">
+                <div class="mini mini-cal" aria-hidden="true">
+                  <div class="mcal-head"><span class="mini-label">December 2026</span><span class="mini-chip">Today</span></div>
+                  <div class="mcal-grid">
+                    <span class="dow">M</span><span class="dow">T</span><span class="dow">W</span><span class="dow">T</span><span class="dow">F</span><span class="dow">S</span><span class="dow">S</span>
+                    <span class="day">1</span><span class="day">2</span><span class="day">3</span><span class="day">4</span><span class="day">5</span><span class="day">6</span><span class="day">7</span>
+                    <span class="day">8</span><span class="day">9</span><span class="day">10</span><span class="day">11</span><span class="day">12</span><span class="day">13</span><span class="day">14</span>
+                    <span class="day">15</span><span class="day">16</span><span class="day">17</span><span class="day">18</span><span class="day">19</span><span class="day">20</span><span class="day is-today">21</span>
+                    <span class="day">22</span><span class="day">23</span><span class="day">24</span><span class="day">25</span><span class="day">26</span><span class="day">27</span><span class="day">28</span>
+                    <span class="day">29</span><span class="day">30</span><span class="day">31</span><span class="day is-empty"></span><span class="day is-empty"></span><span class="day is-empty"></span><span class="day is-empty"></span>
+                  </div>
+                  <div class="mcal-event"><i></i><span>Studio standup · 09:30</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="product-meta">
+              <h3><a class="product-link" href="https://neuralwork.net/quickgcal/">QuickGCal<span aria-hidden="true">↗</span></a></h3>
+              <p>Google Calendar in any browser tab.</p>
+              <span class="tag mono">Work · Utility</span>
+            </div>
+          </article>
+
+          <article class="product" data-reveal>
+            <div class="product-window tint-clay" aria-hidden="true">
+              <div class="pwin-chrome"><span class="pwin-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pwin-title">Offline File Converter</span><span class="pwin-url">local</span></div>
+              <div class="pwin-body">
+                <div class="mini mini-convert" aria-hidden="true">
+                  <div class="mc-drop"><span class="mc-icon">↓</span><span class="mc-drop-label">Drop a file</span><span class="mini-label">Stays in your browser</span></div>
+                  <div class="mc-file"><span class="mc-name">field-notes.pdf</span><span class="mc-arrow">→</span><span class="mc-out">.md</span></div>
+                  <div class="mc-progress"><i></i></div>
+                  <span class="mini-label">Converting · 64%</span>
+                </div>
+              </div>
+            </div>
+            <div class="product-meta">
+              <h3><a class="product-link" href="https://neuralwork.net/offlinefileconverter/">Offline File Converter<span aria-hidden="true">↗</span></a></h3>
+              <p>Private file conversion in your browser.</p>
+              <span class="tag mono">Utilities · Privacy</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-foot" data-reveal>
+          <a class="link-arrow" href="products.html">Explore all eight products <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section principles-section">
+      <div class="shell principles-grid">
+        <div class="principles-head">
+          <p class="eyebrow" data-reveal><span class="idx">03</span> How we think</p>
+          <h2 data-reveal>Advice grounded in things we have <em>actually shipped</em>.</h2>
+          <p class="section-dek" data-reveal>We build our own independent products alongside select client work. That keeps our recommendations practical, our scope honest, and our attention on the user.</p>
+          <!-- g:lattice --><svg class="lattice" viewBox="0 0 520 400" role="img" aria-label="Diagram: user needs flow through product and system decisions to one outcome." data-reveal><line class="lt-link" x1="44" y1="80" x2="188" y2="62.4"/><line class="lt-link" x1="44" y1="80" x2="188" y2="115.2"/><line class="lt-link" x1="44" y1="80" x2="188" y2="168"/><line class="lt-link" x1="44" y1="80" x2="188" y2="220.8"/><line class="lt-link" x1="44" y1="80" x2="188" y2="273.6"/><line class="lt-link" x1="44" y1="168" x2="188" y2="62.4"/><line class="lt-link" x1="44" y1="168" x2="188" y2="168"/><line class="lt-link" x1="44" y1="168" x2="188" y2="273.6"/><line class="lt-link" x1="44" y1="256" x2="188" y2="62.4"/><line class="lt-link" x1="44" y1="256" x2="188" y2="115.2"/><line class="lt-link" x1="44" y1="256" x2="188" y2="168"/><line class="lt-link" x1="44" y1="256" x2="188" y2="220.8"/><line class="lt-link" x1="44" y1="256" x2="188" y2="273.6"/><line class="lt-link" x1="188" y1="62.4" x2="332" y2="62.4"/><line class="lt-link" x1="188" y1="62.4" x2="332" y2="115.2"/><line class="lt-link" x1="188" y1="62.4" x2="332" y2="168"/><line class="lt-link" x1="188" y1="62.4" x2="332" y2="220.8"/><line class="lt-link" x1="188" y1="62.4" x2="332" y2="273.6"/><line class="lt-link" x1="188" y1="115.2" x2="332" y2="62.4"/><line class="lt-link" x1="188" y1="115.2" x2="332" y2="115.2"/><line class="lt-link" x1="188" y1="115.2" x2="332" y2="220.8"/><line class="lt-link" x1="188" y1="115.2" x2="332" y2="273.6"/><line class="lt-link" x1="188" y1="168" x2="332" y2="62.4"/><line class="lt-link" x1="188" y1="168" x2="332" y2="115.2"/><line class="lt-link" x1="188" y1="168" x2="332" y2="168"/><line class="lt-link" x1="188" y1="168" x2="332" y2="220.8"/><line class="lt-link" x1="188" y1="168" x2="332" y2="273.6"/><line class="lt-link" x1="188" y1="220.8" x2="332" y2="62.4"/><line class="lt-link" x1="188" y1="220.8" x2="332" y2="115.2"/><line class="lt-link" x1="188" y1="220.8" x2="332" y2="220.8"/><line class="lt-link" x1="188" y1="220.8" x2="332" y2="273.6"/><line class="lt-link" x1="188" y1="273.6" x2="332" y2="62.4"/><line class="lt-link" x1="188" y1="273.6" x2="332" y2="115.2"/><line class="lt-link" x1="188" y1="273.6" x2="332" y2="168"/><line class="lt-link" x1="188" y1="273.6" x2="332" y2="220.8"/><line class="lt-link" x1="188" y1="273.6" x2="332" y2="273.6"/><line class="lt-link" x1="332" y1="62.4" x2="476" y2="102"/><line class="lt-link" x1="332" y1="62.4" x2="476" y2="234"/><line class="lt-link" x1="332" y1="115.2" x2="476" y2="102"/><line class="lt-link" x1="332" y1="115.2" x2="476" y2="234"/><line class="lt-link" x1="332" y1="168" x2="476" y2="234"/><line class="lt-link" x1="332" y1="220.8" x2="476" y2="102"/><line class="lt-link" x1="332" y1="220.8" x2="476" y2="234"/><line class="lt-link" x1="332" y1="273.6" x2="476" y2="102"/><line class="lt-link" x1="332" y1="273.6" x2="476" y2="234"/><line class="lt-link is-on" x1="44" y1="168" x2="188" y2="115.2"/><line class="lt-link is-on" x1="44" y1="168" x2="188" y2="220.8"/><line class="lt-link is-on" x1="188" y1="115.2" x2="332" y2="168"/><line class="lt-link is-on" x1="188" y1="220.8" x2="332" y2="168"/><line class="lt-link is-on" x1="332" y1="168" x2="476" y2="102"/><circle class="lt-node" cx="44" cy="80" r="4.5"/><circle class="lt-halo" cx="44" cy="168" r="12"/><circle class="lt-node is-on" cx="44" cy="168" r="5.5"/><circle class="lt-node" cx="44" cy="256" r="4.5"/><circle class="lt-node" cx="188" cy="62.4" r="4.5"/><circle class="lt-halo" cx="188" cy="115.2" r="12"/><circle class="lt-node is-on" cx="188" cy="115.2" r="5.5"/><circle class="lt-node" cx="188" cy="168" r="4.5"/><circle class="lt-halo" cx="188" cy="220.8" r="12"/><circle class="lt-node is-on" cx="188" cy="220.8" r="5.5"/><circle class="lt-node" cx="188" cy="273.6" r="4.5"/><circle class="lt-node" cx="332" cy="62.4" r="4.5"/><circle class="lt-node" cx="332" cy="115.2" r="4.5"/><circle class="lt-halo" cx="332" cy="168" r="12"/><circle class="lt-node is-on" cx="332" cy="168" r="5.5"/><circle class="lt-node" cx="332" cy="220.8" r="4.5"/><circle class="lt-node" cx="332" cy="273.6" r="4.5"/><circle class="lt-halo" cx="476" cy="102" r="12"/><circle class="lt-node is-on" cx="476" cy="102" r="5.5"/><circle class="lt-node" cx="476" cy="234" r="4.5"/><text class="lt-cap" x="44" y="372" text-anchor="middle">User</text><text class="lt-cap" x="188" y="372" text-anchor="middle">Product</text><text class="lt-cap" x="332" y="372" text-anchor="middle">System</text><text class="lt-cap" x="476" y="372" text-anchor="middle">Outcome</text></svg><!-- /g:lattice -->
+        </div>
+        <div class="principles-list">
+          <article class="principle" data-reveal>
+            <span class="principle-num mono">01</span>
+            <div><h3>Product thinking</h3><p>We start with the user problem and the smallest useful release, not an impressive model demo.</p></div>
+          </article>
+          <article class="principle" data-reveal>
+            <span class="principle-num mono">02</span>
+            <div><h3>UX and systems together</h3><p>AI behavior, interface states, data and architecture are designed as one experience.</p></div>
+          </article>
+          <article class="principle" data-reveal>
+            <span class="principle-num mono">03</span>
+            <div><h3>Durable handoff</h3><p>You get a product your team can understand, operate, and keep improving after launch.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process-section">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal><span class="idx">04</span> The work</p>
+          <h2 data-reveal>From uncertainty to something <em>users can try</em>.</h2>
+        </div>
+        <ol class="process-list">
+          <li class="process-step" data-reveal>
+            <span class="process-num mono">01</span>
+            <h3>Share context</h3>
+            <p>Tell us what you are building, who it is for, and what feels uncertain.</p>
+          </li>
+          <li class="process-step" data-reveal>
+            <span class="process-num mono">02</span>
+            <h3>Choose the first bet</h3>
+            <p>We define the smallest useful scope and the evidence it needs to produce.</p>
+          </li>
+          <li class="process-step" data-reveal>
+            <span class="process-num mono">03</span>
+            <h3>Build together</h3>
+            <p>Fast feedback loops across product decisions, UX and implementation.</p>
+          </li>
+          <li class="process-step" data-reveal>
+            <span class="process-num mono">04</span>
+            <h3>Ship with clarity</h3>
+            <p>Launch a durable first version with a plan for learning and iteration.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section faq-section">
+      <div class="shell faq-grid">
+        <div class="faq-head">
+          <p class="eyebrow" data-reveal><span class="idx">05</span> Questions</p>
+          <h2 data-reveal>Good projects start with <em>good questions</em>.</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq" data-reveal>
+            <summary>Do you work with founders who only have an idea?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>Yes. That is often the best time to start. A strategy engagement is built for the stage before a build, and a prototype sprint can test the riskiest part before you commit.</p>
+          </details>
+          <details class="faq" data-reveal>
+            <summary>Can you work with an existing product team?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>Yes. We plug into your team for a specific problem: an AI workflow, a redesign, an evaluation gap, or a build you need to ship. We define who owns what up front so the handoff is clean.</p>
+          </details>
+          <details class="faq" data-reveal>
+            <summary>What kinds of AI systems do you build?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>Retrieval and RAG, agents and structured workflows, assistants, document understanding, classification and extraction, and the product surfaces around them. We choose the simplest approach that fits the job.</p>
+          </details>
+          <details class="faq" data-reveal>
+            <summary>How long does an engagement take?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>A prototype sprint runs two weeks. Strategy work and product builds are scoped after the first conversation, usually in small, outcome-led phases.</p>
+          </details>
+          <details class="faq" data-reveal>
+            <summary>How do we start?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>Send a short brief. Tell us who the product is for, what users do today, what you have tried, and what decision you need to make next. We reply when there is a fit.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="cta-panel">
+        <svg class="cta-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="20" y1="3" x2="20" y2="15"/><line x1="20" y1="25" x2="20" y2="37"/>
+            <line x1="5.3" y1="11.5" x2="15.6" y2="17.5"/><line x1="24.4" y1="22.5" x2="34.7" y2="28.5"/>
+            <line x1="5.3" y1="28.5" x2="15.6" y2="22.5"/><line x1="24.4" y1="17.5" x2="34.7" y2="11.5"/>
+          </g>
+          <circle cx="20" cy="20" r="2.4" fill="#FF4A1C"/>
+        </svg>
+        <div class="shell cta-inner">
+          <p class="eyebrow on-dark" data-reveal><span class="idx">Next</span> Have a project in mind?</p>
+          <div class="cta-grid">
+            <h2 data-reveal>Have an AI product worth <em>exploring</em>?</h2>
+            <div class="cta-side" data-reveal>
+              <p>Send a short brief through the project form and we will come back with a useful first response.</p>
+              <a class="btn btn-signal" href="contact.html">Share your project brief <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Neural Work, home">
+            <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+              <g stroke="currentColor" stroke-width="3" stroke-linecap="round">
+                <line x1="20" y1="5" x2="20" y2="15"/><line x1="20" y1="25" x2="20" y2="35"/>
+                <line x1="7" y1="12.5" x2="15.7" y2="17.5"/><line x1="24.3" y1="22.5" x2="33" y2="27.5"/>
+                <line x1="7" y1="27.5" x2="15.7" y2="22.5"/><line x1="24.3" y1="17.5" x2="33" y2="12.5"/>
+              </g>
+              <circle class="mark-dot" cx="20" cy="20" r="4.4"/>
+            </svg>
+            <span class="brand-name">Neural <em>Work</em></span>
+          </a>
+          <p>AI product studio for the hard part: strategy, product design, and engineering.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <p class="eyebrow">Site</p>
+          <a href="services.html">Services</a>
+          <a href="products.html">Products</a>
+          <a href="insights.html">Insights</a>
+          <a href="about.html">About</a>
+        </nav>
+        <div class="footer-contact">
+          <p class="eyebrow">Elsewhere</p>
+          <a href="https://www.linkedin.com/company/neuralworknet" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="contact.html">Project brief <span aria-hidden="true">↗</span></a>
+          <a href="privacy.html">Privacy</a>
+        </div>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">Neural <em>Work</em></div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> Neural Work</p>
+        <p>Worldwide · Small senior team</p>
+        <p class="footer-colophon">Designed and built in the open.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

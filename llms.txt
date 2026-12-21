@@ -1,0 +1,35 @@
+# Neural Work
+
+> Neural Work is a small, senior AI product studio. It works with startup founders and product teams on AI product strategy, two-week prototype sprints, and production product builds, and it designs and ships its own software products.
+
+Neural Work (neuralwork.net) is not affiliated with neuralwork.ai.
+
+## Services
+
+- [Services overview](https://neuralwork.net/services.html): the three engagements, who each is for, what you get, format and next step
+- [AI product strategy](https://neuralwork.net/services.html#strategy): product hypothesis, technical plan and first-release scope
+- [Prototype sprint](https://neuralwork.net/services.html#prototype): two weeks to test the riskiest workflow and reach a go or no-go decision
+- [AI product build](https://neuralwork.net/services.html#build): interfaces, retrieval, agents, integrations, monitoring and handoff
+
+## Products
+
+- [Products](https://neuralwork.net/products.html): eight tools designed, built and maintained by Neural Work
+- [Writed](https://neuralwork.net/writed/): local-first Markdown journal with no account required
+- [ReadHere](https://neuralwork.net/readhere/): private browser reader for PDFs and EPUBs
+- [ApplyHere](https://neuralwork.net/applyhere/): minimal applicant tracking for small teams
+- [TapBase](https://neuralwork.net/tapbase/): offline-first no-code databases for mobile
+- [Offline File Converter](https://neuralwork.net/offlinefileconverter/): private file conversion in the browser
+- [QuickGCal](https://neuralwork.net/quickgcal/): Google Calendar in any browser tab
+- [DyslexiaReader](https://neuralwork.net/dyslexiareader/): a more readable web with one click
+- [WorkFromAnywhere](https://neuralwork.net/workfromanywhere/): a job board for remote roles
+
+## Insights
+
+- [How founders validate an AI product before building it](https://neuralwork.net/insights/validate-ai-product-idea.html)
+- [From AI prototype to production product](https://neuralwork.net/insights/prototype-to-production.html)
+- [RAG, agents, and workflows: choosing the right approach](https://neuralwork.net/insights/rag-agents-workflows.html)
+
+## Company
+
+- [About](https://neuralwork.net/about.html): how the studio works and who it is for
+- [Start a project](https://neuralwork.net/contact.html): share a short project brief
