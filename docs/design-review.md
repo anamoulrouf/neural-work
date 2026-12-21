@@ -197,3 +197,35 @@ Ran Lighthouse on the two most complex pages, verified the menu, filter, FAQ and
 **Not verified:** screen readers, physical devices, Safari and Firefox, and measured contrast for text that sits over the fibre field or fan (checked by eye against dark scrims).
 
 No score is given for this round. The earlier 10/10 ratings in this file were self-assessed and two of them were overturned by the user's feedback, so this entry reports measurements instead.
+
+---
+
+## v7 — micro-interactions (22 Dec 2026)
+
+**Trigger:** the user asked for micro-interactions and further UI improvement.
+
+**Added**
+- Buttons: subtle magnetic pull on fine pointers, tactile press scale, stronger hover shadow, and a clearer keyboard focus halo.
+- Product windows: pointer-tracked sheen and a restrained tilt (maximum about 2.5 degrees), also applied on keyboard focus.
+- Service rows: a soft gold sweep and a moving glyph on hover.
+- Insights: the article title underline draws in on hover or focus.
+- FAQ: the plus/minus control is now a bordered circle; opening an answer fades and settles it in.
+- Filters: chips press down, the count pops, and newly shown products fade in.
+- Form: the underline grows on focus, labels turn gold, errors and the brief preview arrive with a short fade.
+- Copy brief: the button switches to "Copied ✓" for 1.8 seconds, then restores itself.
+- Reading progress bar under the top of the viewport and a circular back-to-top button after 700 px of scroll.
+- Brand mark rotates a quarter turn on hover.
+- All new movement is disabled for `prefers-reduced-motion`, and pointer effects only run on fine pointers. No layout changes.
+
+**Measured**
+| Check | Result |
+|---|---|
+| Magnetic button | Moves to 5 px, returns to 0 on leave |
+| Product window | Pointer position sets sheen and tilt variables |
+| Product filter | Reading shows ReadHere with the entrance class; count pulses |
+| Scroll chrome | Progress scales with scroll; back-to-top appears and returns to 0 |
+| Copy feedback | With clipboard stubbed: "Copied ✓", then restored after 1.8 s |
+| Lighthouse, home | Accessibility 100, Best Practices 100, SEO 100 |
+| Console errors | None |
+
+**Not verified:** touch devices (pointer effects are intentionally off there), screen readers, Safari and Firefox. The automated clipboard test needed a stub because headless Chrome refused the real clipboard; the fallback message path was exercised separately in v6 testing.

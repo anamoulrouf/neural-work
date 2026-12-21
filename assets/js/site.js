@@ -16,6 +16,72 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
+  /* ---- reading progress + back to top ---- */
+  var scrollProgress = doc.createElement('div');
+  scrollProgress.className = 'scroll-progress';
+  scrollProgress.setAttribute('aria-hidden', 'true');
+  var toTop = doc.createElement('button');
+  toTop.type = 'button';
+  toTop.className = 'to-top';
+  toTop.setAttribute('aria-label', 'Back to top');
+  toTop.textContent = '↑';
+  doc.body.appendChild(scrollProgress);
+  doc.body.appendChild(toTop);
+  var updateScrollChrome = function () {
+    var max = doc.documentElement.scrollHeight - window.innerHeight;
+    var progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    scrollProgress.style.transform = 'scaleX(' + progress + ')';
+    toTop.classList.toggle('is-visible', window.scrollY > 700);
+  };
+  updateScrollChrome();
+  window.addEventListener('scroll', updateScrollChrome, { passive: true });
+  window.addEventListener('resize', updateScrollChrome);
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+
+  /* ---- pointer micro-interactions (fine pointers only) ---- */
+  var finePointer = window.matchMedia('(pointer: fine)').matches;
+  if (!reduceMotion && finePointer) {
+    Array.prototype.forEach.call(doc.querySelectorAll('.btn'), function (el) {
+      el.classList.add('is-magnetic');
+      el.addEventListener('pointermove', function (event) {
+        var rect = el.getBoundingClientRect();
+        var x = event.clientX - (rect.left + rect.width / 2);
+        var y = event.clientY - (rect.top + rect.height / 2);
+        var mx = Math.max(-5, Math.min(5, x * 0.08));
+        var my = Math.max(-4, Math.min(4, y * 0.08));
+        el.style.setProperty('--mx', mx.toFixed(1) + 'px');
+        el.style.setProperty('--my', my.toFixed(1) + 'px');
+      });
+      el.addEventListener('pointerleave', function () {
+        el.style.setProperty('--mx', '0px');
+        el.style.setProperty('--my', '0px');
+      });
+    });
+
+    Array.prototype.forEach.call(doc.querySelectorAll('.product'), function (card) {
+      var win = card.querySelector('.product-window');
+      if (!win) return;
+      card.addEventListener('pointermove', function (event) {
+        var rect = win.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        var x = (event.clientX - rect.left) / rect.width;
+        var y = (event.clientY - rect.top) / rect.height;
+        win.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+        win.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+        win.style.setProperty('--ry', ((x - 0.5) * 5).toFixed(2) + 'deg');
+        win.style.setProperty('--rx', ((0.5 - y) * 5).toFixed(2) + 'deg');
+      });
+      card.addEventListener('pointerleave', function () {
+        win.style.setProperty('--mx', '50%');
+        win.style.setProperty('--my', '50%');
+        win.style.setProperty('--rx', '0deg');
+        win.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+
   /* ---- mobile menu ---- */
   var toggle = doc.querySelector('[data-menu-toggle]');
   var menu = doc.querySelector('[data-menu]');
@@ -116,22 +182,38 @@
     var empty = doc.querySelector('[data-empty]');
     var reset = doc.querySelector('[data-filter-reset]');
 
-    var applyFilter = function (category) {
+    var applyFilter = function (category, animate) {
       var shown = 0;
       products.forEach(function (product) {
         var cats = (product.getAttribute('data-cat') || '').split(/\s+/);
         var show = category === 'all' || cats.indexOf(category) !== -1;
         product.hidden = !show;
-        if (show) shown++;
+        if (show) {
+          shown++;
+          if (animate && !reduceMotion) {
+            product.classList.remove('is-filtered-in');
+            void product.offsetWidth;
+            product.classList.add('is-filtered-in');
+          }
+        } else {
+          product.classList.remove('is-filtered-in');
+        }
       });
-      if (count) count.textContent = shown + (shown === 1 ? ' product' : ' products');
+      if (count) {
+        count.textContent = shown + (shown === 1 ? ' product' : ' products');
+        if (animate && !reduceMotion) {
+          count.classList.remove('is-updated');
+          void count.offsetWidth;
+          count.classList.add('is-updated');
+        }
+      }
       if (empty) empty.hidden = shown !== 0;
     };
 
     chips.forEach(function (chip) {
       chip.addEventListener('click', function () {
         chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
-        applyFilter(chip.getAttribute('data-filter'));
+        applyFilter(chip.getAttribute('data-filter'), true);
       });
     });
     if (reset) {
@@ -139,7 +221,7 @@
         var all = chips[0];
         chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === all)); });
         if (all) all.focus();
-        applyFilter('all');
+        applyFilter('all', true);
       });
     }
     applyFilter('all');
@@ -228,10 +310,21 @@
     });
 
     if (copyButton) {
+      var copyLabel = copyButton.textContent.trim();
+      var copyTimer = null;
       copyButton.addEventListener('click', function () {
         var brief = form.dataset.brief || '';
         var done = function (ok) {
           if (copyStatus) copyStatus.textContent = ok ? 'Copied. Paste it into the project form.' : 'Copy failed. Select the brief and copy it manually.';
+          if (ok) {
+            copyButton.classList.add('is-copied');
+            copyButton.textContent = 'Copied ✓';
+            if (copyTimer) window.clearTimeout(copyTimer);
+            copyTimer = window.setTimeout(function () {
+              copyButton.classList.remove('is-copied');
+              copyButton.textContent = copyLabel;
+            }, 1800);
+          }
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(brief).then(function () { done(true); }, function () { done(false); });

@@ -47,6 +47,8 @@ python3 -m http.server 4173
 
 A warm near-black stage, gold signal fibres and one typeface (Geist). The home hero is a live WebGL2 fibre field; every other graphic is a static vector diagram tied to the content. Details in `docs/brand.md`.
 
+Micro-interactions are deliberately small: magnetic buttons, product-window sheen and tilt, animated filter and form feedback, a copy confirmation, reading progress and back-to-top. They run only on fine pointers and are disabled under `prefers-reduced-motion`.
+
 ## Accessibility
 
 - WCAG 2.2 AA is the target. Measured on 9 pages: 741 text nodes, lowest contrast 5.80:1, no interactive target under 24 px.
@@ -67,6 +69,7 @@ A warm near-black stage, gold signal fibres and one typeface (Geist). The home h
 - No console errors on any page.
 - No horizontal overflow at 390 px on any page.
 - Pause control: field moves while running, freezes when paused, resumes on play.
+- Micro-interactions: magnetic buttons, product tilt, filter feedback, copy confirmation, scroll progress and back-to-top exercised in Chromium.
 
 ## Known limits
 
